@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Comprendre ton activité — Questionnaire</title>
+<style>
+  :root {
+    --vert: #4a7c6f;
+    --vert-clair: #e8f0ee;
+    --vert-moyen: #7aab9e;
+    --gris: #5a5a5a;
+    --gris-clair: #f7f7f5;
+    --texte: #2c2c2c;
+    --rouge: #c0392b;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Georgia', serif;
+    background: var(--gris-clair);
+    color: var(--texte);
+    line-height: 1.7;
+    min-height: 100vh;
+  }
+
+  .header {
+    background: var(--vert);
+    color: white;
+    padding: 40px 24px 32px;
+    text-align: center;
+  }
+
+  .header h1 {
+    font-size: 1.6rem;
+    font-weight: normal;
+    letter-spacing: 0.02em;
+    margin-bottom: 10px;
+  }
+
+  .header p {
+    font-size: 1rem;
+    opacity: 0.88;
+    max-width: 500px;
+    margin: 0 auto;
+  }
+
+  .progress-bar-wrap {
+    background: rgba(255,255,255,0.25);
+    height: 4px;
+    margin-top: 24px;
+    border-radius: 2px;
+    max-width: 500px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .progress-bar {
+    background: white;
+    height: 4px;
+    border-radius: 2px;
+    transition: width 0.4s ease;
+    width: 0%;
+  }
+
+  .progress-label {
+    font-size: 0.8rem;
+    opacity: 0.75;
+    margin-top: 8px;
+    text-align: center;
+  }
+
+  .container {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 32px 20px 80px;
+  }
+
+  .intro-card {
+    background: white;
+    border-left: 4px solid var(--vert);
+    padding: 20px 24px;
+    border-radius: 8px;
+    margin-bottom: 32px;
+    font-size: 0.97rem;
+    color: var(--gris);
+  }
+
+  .intro-card strong {
+    color: var(--vert);
+  }
+
+  .section-title {
+    font-size: 0.75rem;
+    font-family: 'Arial', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--vert-moyen);
+    margin-bottom: 16px;
+    margin-top: 40px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #dde8e5;
+  }
+
+  .question-block {
+    background: white;
+    border-radius: 10px;
+    padding: 22px 22px 18px;
+    margin-bottom: 16px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+  }
+
+  .question-label {
+    font-size: 1rem;
+    color: var(--texte);
+    margin-bottom: 6px;
+    font-style: italic;
+  }
+
+  .question-hint {
+    font-size: 0.83rem;
+    color: #888;
+    margin-bottom: 12px;
+    font-family: 'Arial', sans-serif;
+    line-height: 1.5;
+  }
+
+  textarea {
+    width: 100%;
+    border: 1.5px solid #ddd;
+    border-radius: 6px;
+    padding: 10px 12px;
+    font-family: 'Georgia', serif;
+    font-size: 0.95rem;
+    color: var(--texte);
+    resize: vertical;
+    min-height: 80px;
+    transition: border-color 0.2s;
+    background: #fefefe;
+  }
+
+  textarea:focus {
+    outline: none;
+    border-color: var(--vert);
+    background: white;
+  }
+
+  input[type="text"], input[type="number"], input[type="url"] {
+    width: 100%;
+    border: 1.5px solid #ddd;
+    border-radius: 6px;
+    padding: 10px 12px;
+    font-family: 'Georgia', serif;
+    font-size: 0.95rem;
+    color: var(--texte);
+    transition: border-color 0.2s;
+    background: #fefefe;
+  }
+
+  input:focus {
+    outline: none;
+    border-color: var(--vert);
+    background: white;
+  }
+
+  .voice-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 8px;
+    background: var(--vert-clair);
+    border: 1.5px solid var(--vert-moyen);
+    color: var(--vert);
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 0.82rem;
+    cursor: pointer;
+    font-family: 'Arial', sans-serif;
+    transition: all 0.2s;
+    user-select: none;
+  }
+
+  .voice-btn:hover {
+    background: var(--vert);
+    color: white;
+    border-color: var(--vert);
+  }
+
+  .voice-btn.recording {
+    background: var(--rouge);
+    border-color: var(--rouge);
+    color: white;
+    animation: pulse 1s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.7; }
+  }
+
+  .voice-icon { font-size: 1rem; }
+
+  .no-voice-msg {
+    font-size: 0.78rem;
+    color: #aaa;
+    font-family: 'Arial', sans-serif;
+    margin-top: 6px;
+  }
+
+  .choices {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 4px;
+  }
+
+  .choice-btn {
+    background: var(--gris-clair);
+    border: 1.5px solid #ddd;
+    border-radius: 20px;
+    padding: 6px 14px;
+    font-size: 0.88rem;
+    cursor: pointer;
+    font-family: 'Arial', sans-serif;
+    color: var(--gris);
+    transition: all 0.2s;
+  }
+
+  .choice-btn:hover {
+    border-color: var(--vert);
+    color: var(--vert);
+  }
+
+  .choice-btn.selected {
+    background: var(--vert);
+    border-color: var(--vert);
+    color: white;
+  }
+
+  .submit-wrap {
+    text-align: center;
+    margin-top: 48px;
+  }
+
+  .submit-btn {
+    background: var(--vert);
+    color: white;
+    border: none;
+    padding: 14px 48px;
+    font-size: 1rem;
+    border-radius: 30px;
+    cursor: pointer;
+    font-family: 'Georgia', serif;
+    letter-spacing: 0.02em;
+    transition: background 0.2s, transform 0.1s;
+    box-shadow: 0 3px 12px rgba(74,124,111,0.3);
+  }
+
+  .submit-btn:hover {
+    background: #3a6258;
+    transform: translateY(-1px);
+  }
+
+  .submit-btn:active {
+    transform: translateY(0);
+  }
+
+  /* SYNTHÈSE */
+  #synthese {
+    display: none;
+  }
+
+  .synthese-header {
+    background: var(--vert);
+    color: white;
+    padding: 40px 24px;
+    text-align: center;
+  }
+
+  .synthese-header h2 {
+    font-size: 1.5rem;
+    font-weight: normal;
+    margin-bottom: 8px;
+  }
+
+  .synthese-header p {
+    opacity: 0.85;
+    font-size: 0.95rem;
+  }
+
+  .synthese-card {
+    background: white;
+    border-radius: 10px;
+    padding: 24px;
+    margin-bottom: 16px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+  }
+
+  .synthese-card h3 {
+    font-size: 0.75rem;
+    font-family: 'Arial', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--vert-moyen);
+    margin-bottom: 12px;
+  }
+
+  .synthese-card p, .synthese-card li {
+    font-size: 0.97rem;
+    color: var(--texte);
+    line-height: 1.7;
+  }
+
+  .synthese-card ul {
+    padding-left: 20px;
+  }
+
+  .synthese-card li {
+    margin-bottom: 6px;
+  }
+
+  .big-idea-box {
+    background: var(--vert-clair);
+    border-left: 4px solid var(--vert);
+    padding: 16px 20px;
+    border-radius: 6px;
+    font-style: italic;
+    font-size: 1.05rem;
+    color: var(--vert);
+    line-height: 1.6;
+  }
+
+  .tag {
+    display: inline-block;
+    background: var(--vert-clair);
+    color: var(--vert);
+    border-radius: 12px;
+    padding: 3px 10px;
+    font-size: 0.82rem;
+    font-family: 'Arial', sans-serif;
+    margin: 2px;
+  }
+
+  .merci-note {
+    text-align: center;
+    padding: 32px 20px;
+    font-size: 0.9rem;
+    color: #888;
+    font-family: 'Arial', sans-serif;
+  }
+
+  @media print {
+    #formulaire { display: none !important; }
+    .submit-wrap, button { display: none !important; }
+    .synthese-header { background: #4a7c6f !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .big-idea-box { background: #e8f0ee !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    body { background: white; }
+    .container { padding: 16px; }
+    .merci-note { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- FORMULAIRE -->
+<div id="formulaire">
+
+<div class="header">
+  <h1>Comprendre ton activité</h1>
+  <p>Un questionnaire pour clarifier ce que tu fais, pour qui, et vers où tu veux aller.</p>
+  <div class="progress-bar-wrap">
+    <div class="progress-bar" id="progressBar"></div>
+  </div>
+  <div class="progress-label" id="progressLabel">0 / 22 réponses</div>
+</div>
+
+<div class="container">
+
+  <div class="intro-card">
+    Ce questionnaire n'est pas un examen. Il n'y a pas de bonnes ou mauvaises réponses.<br><br>
+    <strong>Réponds comme tu parlerais à une amie.</strong> Prends le temps qu'il te faut. Si une question ne te parle pas, tu peux la passer.<br><br>
+    Sur chaque question, tu peux répondre à l'oral en cliquant sur le bouton <strong>micro</strong> — ta voix sera automatiquement retranscrite.<br><br>
+    <span style="color:#888;">Durée estimée : environ 20 minutes.</span>
+  </div>
+
+  <!-- SECTION 1 -->
+  <div class="section-title">1 · Ton activité aujourd'hui</div>
+
+  <div class="question-block">
+    <div class="question-label">Qu'est-ce que tu proposes comme formats en ce moment ?</div>
+    <div class="question-hint">Coche tout ce que tu fais.</div>
+    <div class="choices" id="q1choices">
+      <span class="choice-btn" onclick="toggleChoice(this, 'q1')">Séances individuelles</span>
+      <span class="choice-btn" onclick="toggleChoice(this, 'q1')">Séances de groupe</span>
+      <span class="choice-btn" onclick="toggleChoice(this, 'q1')">Ateliers ponctuels</span>
+      <span class="choice-btn" onclick="toggleChoice(this, 'q1')">Interventions en entreprise</span>
+      <span class="choice-btn" onclick="toggleChoice(this, 'q1')">En ligne</span>
+      <span class="choice-btn" onclick="toggleChoice(this, 'q1')">Autre</span>
+    </div>
+    <input type="hidden" id="q1" value="">
+  </div>
+
+  <div class="question-block">
+    <div class="question-label">Tes séances de groupe — comment ça se passe concrètement ?</div>
+    <div class="question-hint">Combien de personnes, quelle durée, à quelle fréquence, quel tarif, quel thème ?</div>
+    <textarea id="q2" rows="3" placeholder="Ex : 6 personnes max, 1h30, une fois par mois, thème gestion du stress, 25€ par personne..."></textarea>
+    <button class="voice-btn" onclick="toggleVoice('q2', this)"><span class="voice-icon">🎙</span> Répondre à l'oral</button>
+  </div>
+
+  <div class="question-block">
+    <div class="question-label">Combien de clients tu suis en individuel en ce moment, et combien de séances par semaine en moyenne ?</div>
+    <div style="display:flex; gap:12px; margin-top:4px;">
+      <input type="number" id="q3a" min="0" placeholder="Clients réguliers" style="width:50%">
+      <input type="number" id="q3b" min="0" placeholder="Séances / semaine" style="width:50%">
+    </div>
+  </div>
+
+  <div class="question-block">
+    <div class="question-label">Tes tarifs — séance individuelle et séance de groupe ?</div>
+    <input type="text" id="q4" placeholder="Ex : 60€ l'heure en individuel, 25€ par personne en groupe">
+    <button class="voice-btn" onclick="toggleVoice('q4', this)" style="margin-top:8px"><span class="voice-icon">🎙</span> Répondre à l'oral</button>
+  </div>
+
+  <div class="question-block">
+    <div class="question-label">Comment tes clients te trouvent-ils en général ?</div>
+    <div class="choices" id="q5choices">
+      <span class="choice-btn" onclick="toggleChoice(this, 'q5')">Bouche à oreille</span>
+      <span class="choice-btn" onclick="toggleChoice(this, 'q5')">Réseaux sociaux</span>
+      <span class="choice-btn" onclick="toggleChoice(this, 'q5')">Site internet</span>
+      <span class="choice-btn" onclick="toggleChoice(this, 'q5')">Annuaire de praticiens</span>
+      <span class="choice-btn" onclick="toggleChoice(this, 'q5')">Médecin ou psy qui m'adresse</span>
+      <span class="choice-btn" onclick="toggleChoice(this, 'q5')">Autre</span>
+    </div>
+    <input type="hidden" id="q5" value="">
+  </div>
+
+  <div class="question-block">
+    <div class="question-label">Tu as un site internet ou des réseaux sociaux pour ton activité ?</div>
+    <input type="text" id="q6" placeholder="Ex : Instagram @nom, site monnom.fr — ou 'non, rien pour l'instant'">
+    <button class="voice-btn" onclick="toggleVoice('q6', this)" style="margin-top:8px"><span class="voice-icon">🎙</span> Répondre à l'oral</button>
+  </div>
+
+  <!-- SECTION 2 -->
+  <div class="section-title">2 · Tes clients</div>
+
+  <div class="question-block">
+    <div class="question-label">Quand quelqu'un vient te voir pour la première fois, c'est souvent à cause de quoi ?</div>
+    <div class="question-hint">Ce qu'ils vivent, ce qui les pousse à décrocher leur téléphone.</div>
+    <textarea id="q7" rows="3" placeholder="Ex : le stress au travail, des nuits difficiles, de l'anxiété avant un événement important..."></textarea>
+    <button class="voice-btn" onclick="toggleVoice('q7', this)"><span class="voice-icon">🎙</span> Répondre à l'oral</button>
+  </div>
+
+  <div class="question-block">
+    <div class="question-label">Pense à un client avec qui tu as adoré travailler. Comment il était — son âge, sa situation, ce qu'il traversait ?</div>
+    <div class="question-hint">Pas un nom, juste le profil. Ce qui le rendait agréable à accompagner.</div>
+    <textarea id="q8" rows="3" placeholder="Ex : une femme d'une cinquantaine d'années, très stressée par son travail, vraiment motivée à changer..."></textarea>
+    <button class="voice-btn" onclick="toggleVoice('q8', this)"><span class="voice-icon">🎙</span> Répondre à l'oral</button>
+  </div>
+
+  <div class="question-block">
+    <div class="question-label">Quand un client te dit "merci, ça a changé quelque chose pour moi", il parle de quoi concrètement ?</div>
+    <div class="question-hint">Des vrais retours que tu as entendus.</div>
+    <textarea id="q9" rows="3" placeholder='Ex : "je dors enfin", "je gère mieux les conflits au travail", "je me sens moins lourde"...'></textarea>
+    <button class="voice-btn" onclick="toggleVoice('q9', this)"><span class="voice-icon">🎙</span> Répondre à l'oral</button>
+  </div>
+
+  <!-- SECTION 3 -->
+  <div class="section-title">3 · Ce que tu apportes</div>
+
+  <div class="question-block">
+    <div class="question-label">Tu as un souvenir d'un client qui t'a particulièrement marquée ? Qu'est-ce qui s'est passé pour lui ou elle ?</div>
+    <div class="question-hint">Pas besoin de noms. Juste l'histoire — ce qu'il vivait, ce que tu as fait, ce qui a changé.</div>
+    <textarea id="q10" rows="4" placeholder="Raconte librement..."></textarea>
+    <button class="voice-btn" onclick="toggleVoice('q10', this)"><span class="voice-icon">🎙</span> Répondre à l'oral</button>
+  </div>
+
+  <div class="question-block">
+    <div class="question-label">Si tu devais expliquer ce que tu fais à quelqu'un qui n'a jamais entendu parler de sophrologie, tu dirais quoi ?</div>
+    <div class="question-hint">Sans utiliser le mot "sophrologie". Parle du résultat, pas de la technique.</div>
+    <textarea id="q11" rows="3" placeholder='Ex : "j'aide les gens à retrouver le calme dans leur tête pour pouvoir vraiment vivre"...'></textarea>
+    <button class="voice-btn" onclick="toggleVoice('q11', this)"><span class="voice-icon">🎙</span> Répondre à l'oral</button>
+  </div>
+
+  <!-- SECTION 4 -->
+  <div class="section-title">4 · Ce que tu crois</div>
+
+  <div class="question-block">
+    <div class="question-label">Qu'est-ce que la plupart des gens ne comprennent pas sur le stress ou les émotions, selon toi ?</div>
+    <div class="question-hint">Ce que tu vois dans ta pratique que les gens ignorent souvent.</div>
+    <textarea id="q12" rows="3" placeholder='Ex : "ils pensent que le stress c'est dans la tête alors que c'est dans le corps"...'></textarea>
+    <button class="voice-btn" onclick="toggleVoice('q12', this)"><span class="voice-icon">🎙</span> Répondre à l'oral</button>
+  </div>
+
+  <div class="question-block">
+    <div class="question-label">Qu'est-ce qui te frustre dans la façon dont la sophrologie est souvent présentée ou perçue ?</div>
+    <div class="question-hint">Ce que tu voudrais corriger, ce que tu trouves réducteur ou faux.</div>
+    <textarea id="q13" rows="3" placeholder='Ex : "on croit que c'est juste de la relaxation alors que c'est beaucoup plus profond"...'></textarea>
+    <button class="voice-btn" onclick="toggleVoice('q13', this)"><span class="voice-icon">🎙</span> Répondre à l'oral</button>
+  </div>
+
+  <!-- SECTION 5 -->
+  <div class="section-title">5 · Ton parcours</div>
+
+  <div class="question-block">
+    <div class="question-label">Qu'est-ce qui t'a donné envie de te lancer dans la sophrologie ?</div>
+    <div class="question-hint">L'histoire derrière le choix. Ce que tu vivais à ce moment-là.</div>
+    <textarea id="q14" rows="3" placeholder="Raconte librement..."></textarea>
+    <button class="voice-btn" onclick="toggleVoice('q14', this)"><span class="voice-icon">🎙</span> Répondre à l'oral</button>
+  </div>
+
+  <div class="question-block">
+    <div class="question-label">En quoi tu es différente des autres sophrologues que tu connais ou as rencontrés ?</div>
+    <div class="question-hint">Ta façon de travailler, ta personnalité, ce que tu apportes en plus.</div>
+    <textarea id="q15" rows="3" placeholder="Même si tu n'es pas sûre, note ce que tu ressens..."></textarea>
+    <button class="voice-btn" onclick="toggleVoice('q15', this)"><span class="voice-icon">🎙</span> Répondre à l'oral</button>
+  </div>
+
+  <div class="question-block">
+    <div class="question-label">C'est quoi ta plus grande force, selon tes clients ?</div>
+    <div class="question-hint">Ce qu'ils disent, ou ce que tu remarques qu'ils apprécient.</div>
+    <input type="text" id="q16" placeholder="Ex : l'écoute, la bienveillance sans jugement, l'approche concrète...">
+    <button class="voice-btn" onclick="toggleVoice('q16', this)" style="margin-top:8px"><span class="voice-icon">🎙</span> Répondre à l'oral</button>
+  </div>
+
+  <!-- SECTION 6 -->
+  <div class="section-title">6 · Tes envies pour la suite</div>
+
+  <div class="question-block">
+    <div class="question-label">Si tu pouvais n'aider qu'un seul type de personne, ce serait qui ?</div>
+    <div class="question-hint">Le profil idéal — pas forcément qui tu as maintenant, mais qui tu aimerais vraiment accompagner.</div>
+    <textarea id="q17" rows="3" placeholder='Ex : des mamans épuisées, des cadres stressés, des ados anxieux, des femmes en reconversion...'></textarea>
+    <button class="voice-btn" onclick="toggleVoice('q17', this)"><span class="voice-icon">🎙</span> Répondre à l'oral</button>
+  </div>
+
+  <div class="question-block">
+    <div class="question-label">Tu fais déjà des séances de groupe — qu'est-ce que tu aimerais développer en plus ?</div>
+    <div class="question-hint">Nouveaux formats, nouveaux publics, contenu en ligne, entreprises, formations... Même les idées pas encore finalisées.</div>
+    <textarea id="q18" rows="3" placeholder="Ex : des stages week-end, des séances enregistrées à écouter chez soi, des ateliers en entreprise..."></textarea>
+    <button class="voice-btn" onclick="toggleVoice('q18', this)"><span class="voice-icon">🎙</span> Répondre à l'oral</button>
+  </div>
+
+  <div class="question-block">
+    <div class="question-label">Dans 3 ans, ton activité idéale ressemble à quoi ?</div>
+    <div class="question-hint">Combien d'heures tu travailles, avec qui, dans quel format, pour quel résultat pour toi...</div>
+    <textarea id="q19" rows="4" placeholder="Décris librement, même si ça semble trop ambitieux ou au contraire très modeste..."></textarea>
+    <button class="voice-btn" onclick="toggleVoice('q19', this)"><span class="voice-icon">🎙</span> Répondre à l'oral</button>
+  </div>
+
+  <div class="question-block">
+    <div class="question-label">Une dernière chose — qu'est-ce qui te retient de développer ton activité en ce moment ?</div>
+    <div class="question-hint">Le vrai frein, celui que tu ne dis pas forcément aux autres.</div>
+    <textarea id="q20" rows="3" placeholder="Le manque de temps, l'argent, la peur de ne pas être à la hauteur, ne pas savoir comment faire..."></textarea>
+    <button class="voice-btn" onclick="toggleVoice('q20', this)"><span class="voice-icon">🎙</span> Répondre à l'oral</button>
+  </div>
+
+  <div class="submit-wrap">
+    <button class="submit-btn" onclick="generateSynthese()">Voir ma synthèse →</button>
+  </div>
+
+</div>
+</div>
+
+<!-- SYNTHÈSE -->
+<div id="synthese">
+
+<div class="synthese-header">
+  <h2>Ta synthèse</h2>
+  <p>Ce qui ressort de tes réponses — une base pour construire la suite.</p>
+</div>
+
+<div class="container">
+
+  <div class="synthese-card" id="syn-persona">
+    <h3>Ton client idéal</h3>
+    <div id="syn-persona-content"></div>
+  </div>
+
+  <div class="synthese-card" id="syn-transformation">
+    <h3>Ce que tu apportes vraiment</h3>
+    <div id="syn-transformation-content"></div>
+  </div>
+
+  <div class="synthese-card" id="syn-bigidea">
+    <h3>Ta big idea — ce en quoi tu crois</h3>
+    <div id="syn-bigidea-content"></div>
+  </div>
+
+  <div class="synthese-card" id="syn-offre">
+    <h3>Pistes d'offres</h3>
+    <div id="syn-offre-content"></div>
+  </div>
+
+  <div class="synthese-card" id="syn-situation">
+    <h3>Ta situation aujourd'hui</h3>
+    <div id="syn-situation-content"></div>
+  </div>
+
+  <div class="synthese-card" id="syn-frein">
+    <h3>Ce qui te retient</h3>
+    <div id="syn-frein-content"></div>
+  </div>
+
+  <div style="text-align:center; margin-top: 32px; margin-bottom: 8px; display:flex; flex-direction:column; align-items:center; gap:14px;">
+    <button class="submit-btn" onclick="sendByEmail()" style="background:#2c5f54;">
+      Envoyer mes réponses à Fabien →
+    </button>
+    <p style="font-size:0.82rem; color:#999; font-family:Arial,sans-serif; margin-top:-4px;">
+      Ça va ouvrir ton application email avec tout pré-rempli. Tu n'auras qu'à appuyer sur Envoyer.
+    </p>
+    <button class="submit-btn" onclick="window.print()" style="background:white; color:var(--vert); border:2px solid var(--vert); box-shadow:none;">
+      Télécharger ma synthèse en PDF
+    </button>
+    <p style="font-size:0.82rem; color:#999; font-family:Arial,sans-serif; margin-top:-4px;">
+      Dans la fenêtre qui s'ouvre, choisis "Enregistrer en PDF" comme imprimante.
+    </p>
+  </div>
+
+  <div class="merci-note">
+    Merci pour tes réponses. Fabien va te contacter pour en discuter avec toi.
+  </div>
+
+</div>
+</div>
+
+<script>
+// ===== VOICE =====
+let recognition = null;
+let currentRecognitionTarget = null;
+let currentBtn = null;
+let isRecording = false;
+
+function initRecognition() {
+  const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SpeechRecognition) return null;
+  const rec = new SpeechRecognition();
+  rec.lang = 'fr-FR';
+  rec.continuous = true;
+  rec.interimResults = true;
+  rec.onresult = function(e) {
+    let transcript = '';
+    for (let i = 0; i < e.results.length; i++) {
+      transcript += e.results[i][0].transcript;
+    }
+    const el = document.getElementById(currentRecognitionTarget);
+    if (el) el.value = transcript;
+    updateProgress();
+  };
+  rec.onerror = function() {
+    stopRecording();
+  };
+  rec.onend = function() {
+    if (isRecording) stopRecording();
+  };
+  return rec;
+}
+
+function toggleVoice(fieldId, btn) {
+  const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SpeechRecognition) {
+    btn.style.display = 'none';
+    const msg = document.createElement('p');
+    msg.className = 'no-voice-msg';
+    msg.textContent = 'La reconnaissance vocale n\'est pas disponible sur ce navigateur. Utilise Chrome ou Edge.';
+    btn.parentNode.insertBefore(msg, btn.nextSibling);
+    return;
+  }
+
+  if (isRecording && currentRecognitionTarget === fieldId) {
+    stopRecording();
+    return;
+  }
+
+  if (isRecording) stopRecording();
+
+  recognition = initRecognition();
+  currentRecognitionTarget = fieldId;
+  currentBtn = btn;
+  isRecording = true;
+  btn.classList.add('recording');
+  btn.innerHTML = '<span class="voice-icon">⏹</span> Arrêter';
+  recognition.start();
+}
+
+function stopRecording() {
+  isRecording = false;
+  if (recognition) {
+    recognition.stop();
+    recognition = null;
+  }
+  if (currentBtn) {
+    currentBtn.classList.remove('recording');
+    currentBtn.innerHTML = '<span class="voice-icon">🎙</span> Répondre à l\'oral';
+    currentBtn = null;
+  }
+  currentRecognitionTarget = null;
+}
+
+// ===== CHOICES =====
+const choiceValues = {};
+
+function toggleChoice(btn, fieldId) {
+  btn.classList.toggle('selected');
+  if (!choiceValues[fieldId]) choiceValues[fieldId] = [];
+  const val = btn.textContent.trim();
+  const idx = choiceValues[fieldId].indexOf(val);
+  if (idx > -1) choiceValues[fieldId].splice(idx, 1);
+  else choiceValues[fieldId].push(val);
+  document.getElementById(fieldId).value = choiceValues[fieldId].join(', ');
+  updateProgress();
+}
+
+// ===== PROGRESS =====
+const ALL_IDS = ['q1','q2','q3a','q3b','q4','q5','q6','q7','q8','q9','q10','q11','q12','q13','q14','q15','q16','q17','q18','q19','q20'];
+const TOTAL = ALL_IDS.length;
+
+function updateProgress() {
+  let filled = 0;
+  for (const id of ALL_IDS) {
+    const el = document.getElementById(id);
+    if (el && el.value && el.value.trim() !== '') filled++;
+  }
+  const pct = Math.round((filled / TOTAL) * 100);
+  document.getElementById('progressBar').style.width = pct + '%';
+  document.getElementById('progressLabel').textContent = filled + ' / ' + TOTAL + ' réponses';
+}
+
+for (const id of ALL_IDS) {
+  const el = document.getElementById(id);
+  if (el) el.addEventListener('input', updateProgress);
+}
+
+// ===== SYNTHÈSE =====
+function val(id) {
+  const el = document.getElementById(id);
+  return el ? el.value.trim() : '';
+}
+
+function generateSynthese() {
+  // Persona
+  const q8 = val('q8'); const q17 = val('q17');
+  let personaText = '<p>';
+  if (q8) personaText += '<strong>Le profil qu\'elle aime :</strong> ' + q8 + '<br><br>';
+  if (q17) personaText += '<strong>Son client idéal :</strong> ' + q17;
+  personaText += '</p>';
+  if (!q8 && !q17) personaText = '<p><em>Pas assez d\'éléments — à approfondir lors de l\'appel.</em></p>';
+  document.getElementById('syn-persona-content').innerHTML = personaText;
+
+  // Transformation
+  const q9 = val('q9'); const q10 = val('q10'); const q11 = val('q11');
+  let transText = '<p>';
+  if (q11) transText += '<strong>En une phrase :</strong> ' + q11 + '<br><br>';
+  if (q9) transText += '<strong>Ce que ses clients ressentent :</strong> ' + q9 + '<br><br>';
+  if (q10) transText += '<strong>Un cas marquant :</strong> ' + q10;
+  transText += '</p>';
+  if (!q9 && !q11) transText = '<p><em>Pas assez d\'éléments — à approfondir lors de l\'appel.</em></p>';
+  document.getElementById('syn-transformation-content').innerHTML = transText;
+
+  // Big idea
+  const q12 = val('q12'); const q13 = val('q13');
+  let bigText = '';
+  if (q12 || q13) {
+    if (q12) bigText += '<div class="big-idea-box">"' + q12 + '"</div>';
+    if (q13) bigText += '<p style="margin-top:12px"><strong>Ce qui la frustre dans les représentations habituelles :</strong> ' + q13 + '</p>';
+  } else {
+    bigText = '<p><em>Pas assez d\'éléments — à approfondir lors de l\'appel.</em></p>';
+  }
+  document.getElementById('syn-bigidea-content').innerHTML = bigText;
+
+  // Offres
+  const q18 = val('q18'); const q19 = val('q19');
+  let offreText = '';
+  if (q18) offreText += '<p><strong>Ce qu\'elle aimerait développer en plus :</strong> ' + q18 + '</p><br>';
+  if (q19) offreText += '<p><strong>Sa vision à 3 ans :</strong> ' + q19 + '</p>';
+  if (!q18 && !q19) offreText = '<p><em>Peu d\'éléments — sujet à explorer en call.</em></p>';
+  document.getElementById('syn-offre-content').innerHTML = offreText;
+
+  // Situation
+  const q1 = val('q1'); const q2 = val('q2');
+  const q3a = val('q3a'); const q3b = val('q3b');
+  const q4 = val('q4'); const q5 = val('q5'); const q6 = val('q6');
+  let sitText = '<ul>';
+  if (q1) sitText += '<li>Formats : <strong>' + q1 + '</strong></li>';
+  if (q3a) sitText += '<li>Clients réguliers : <strong>' + q3a + '</strong></li>';
+  if (q3b) sitText += '<li>Séances / semaine : <strong>' + q3b + '</strong></li>';
+  if (q4) sitText += '<li>Tarifs : <strong>' + q4 + '</strong></li>';
+  if (q2) sitText += '<li>Séances de groupe : <strong>' + q2 + '</strong></li>';
+  if (q5) sitText += '<li>Comment les clients arrivent : <strong>' + q5 + '</strong></li>';
+  if (q6) sitText += '<li>Présence en ligne : <strong>' + q6 + '</strong></li>';
+  sitText += '</ul>';
+  if (!q1 && !q3a && !q4) sitText = '<p><em>Pas de données renseignées.</em></p>';
+  document.getElementById('syn-situation-content').innerHTML = sitText;
+
+  // Frein
+  const q20 = val('q20');
+  document.getElementById('syn-frein-content').innerHTML = q20
+    ? '<p>' + q20 + '</p>'
+    : '<p><em>Non renseigné.</em></p>';
+
+  // Switch
+  document.getElementById('formulaire').style.display = 'none';
+  document.getElementById('synthese').style.display = 'block';
+  window.scrollTo(0, 0);
+}
+
+// ===== SEND BY EMAIL =====
+const QUESTIONS = {
+  q1:  "Formats proposés en ce moment",
+  q2:  "Tes séances de groupe — comment ça se passe concrètement ?",
+  q3a: "Nombre de clients réguliers en individuel",
+  q3b: "Nombre de séances par semaine en moyenne",
+  q4:  "Tes tarifs (individuel et groupe)",
+  q5:  "Comment tes clients te trouvent-ils ?",
+  q6:  "Site internet ou réseaux sociaux",
+  q7:  "Quand quelqu'un vient te voir pour la première fois, c'est souvent à cause de quoi ?",
+  q8:  "Profil du client avec qui tu as adoré travailler",
+  q9:  "Ce que tes clients disent quand ça a changé quelque chose pour eux",
+  q10: "Un souvenir d'un client qui t'a particulièrement marquée",
+  q11: "Comment tu expliques ce que tu fais sans le mot sophrologie",
+  q12: "Ce que la plupart des gens ne comprennent pas sur le stress ou les émotions",
+  q13: "Ce qui te frustre dans la façon dont la sophrologie est souvent présentée",
+  q14: "Qu'est-ce qui t'a donné envie de te lancer en 2018 ?",
+  q15: "En quoi tu es différente des autres sophrologues ?",
+  q16: "Ta plus grande force selon tes clients",
+  q17: "Si tu pouvais n'aider qu'un seul type de personne, ce serait qui ?",
+  q18: "Tu fais déjà des séances de groupe — qu'est-ce que tu aimerais développer en plus ?",
+  q19: "Dans 3 ans, ton activité idéale ressemble à quoi ?",
+  q20: "Qu'est-ce qui te retient de développer ton activité en ce moment ?"
+};
+
+function sendByEmail() {
+  let body = "Bonjour Fabien,\n\nVoici mes réponses au questionnaire.\n\n";
+  body += "─────────────────────────────────\n\n";
+  for (const [id, question] of Object.entries(QUESTIONS)) {
+    const el = document.getElementById(id);
+    const answer = el ? el.value.trim() : '';
+    body += question + "\n";
+    body += (answer ? answer : "(pas de réponse)") + "\n\n";
+  }
+  body += "─────────────────────────────────\n";
+
+  const subject = "Questionnaire sophrologie — mes réponses";
+  const mailto = "mailto:granierfabien@hotmail.fr"
+    + "?subject=" + encodeURIComponent(subject)
+    + "&body=" + encodeURIComponent(body);
+
+  window.location.href = mailto;
+}
+</script>
+</body>
+</html>
